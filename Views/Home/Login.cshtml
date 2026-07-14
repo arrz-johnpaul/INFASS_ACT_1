@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<link rel="stylesheet" href="~/css/auth.css" />
+
+<div class="auth-container">
+    <form class="auth-form" data-form>
+        <h2>Login</h2>
+
+        <div class="form-group">
+            <label for="loginUsername">Username</label>
+
+            <input type="text"
+                   id="loginUsername"
+                   name="Username"
+                   placeholder="Enter username"
+                   required />
+
+            <small class="error-message"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="loginPassword">Password</label>
+
+            <input type="password"
+                   id="loginPassword"
+                   name="Password"
+                   placeholder="Enter password"
+                   required />
+
+            <small class="error-message"></small>
+        </div>
+
+        <button type="submit">Login</button>
+
+        <p>
+            No account?
+            <a asp-controller="Home" asp-action="Register">
+                Register
+            </a>
+        </p>
+    </form>
+</div>
+
+<script src="~/js/auth.js"></script>

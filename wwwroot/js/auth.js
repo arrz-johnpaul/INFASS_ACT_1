@@ -45,7 +45,6 @@ document.querySelectorAll("[data-form]").forEach(function (form) {
             if (isLogin) {
                 const username = form.querySelector("#loginUsername").value || '';
                 const password = form.querySelector("#loginPassword").value || '';
-                alert('Login data:\nUsername: ' + username + '\nPassword: ' + password);
             } else {
                 // Register form values
                 const name = form.querySelector("#name") ? form.querySelector("#name").value : '';
@@ -54,16 +53,6 @@ document.querySelectorAll("[data-form]").forEach(function (form) {
                 const age = form.querySelector("#age") ? form.querySelector("#age").value : '';
                 const username = form.querySelector("#username") ? form.querySelector("#username").value : '';
                 const password = form.querySelector("#password") ? form.querySelector("#password").value : '';
-
-                alert(
-                    'Register data:\n' +
-                    'Name: ' + name + '\n' +
-                    'Address: ' + address + '\n' +
-                    'Gender: ' + gender + '\n' +
-                    'Age: ' + age + '\n' +
-                    'Username: ' + username + '\n' +
-                    'Password: ' + password
-                );
             }
 
             // after alert, submit the form (allow server-side flow)

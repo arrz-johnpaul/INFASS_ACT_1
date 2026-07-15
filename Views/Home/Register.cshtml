@@ -3,102 +3,59 @@
 }
 
 <link rel="stylesheet" href="~/css/auth.css" />
+<link rel="stylesheet" href="~/css/styles.css" />
 
 <div class="auth-container">
     <form class="auth-form" data-form>
-        <h2>Register</h2>
+        <h2 class="auth-title">Register</h2>
 
         <div class="form-group">
             <label for="name">Name</label>
-
-            <input type="text"
-                   id="name"
-                   name="Name"
-                   placeholder="Enter name"
-                   required />
-
+            <input type="text" id="name" name="Name" placeholder="Enter name" required />
             <small class="error-message"></small>
         </div>
 
         <div class="form-group">
             <label for="address">Address</label>
-
-            <input type="text"
-                   id="address"
-                   name="Address"
-                   placeholder="Enter address"
-                   required />
-
+            <input type="text" id="address" name="Address" placeholder="Enter address" required />
             <small class="error-message"></small>
         </div>
 
         <div class="form-group">
             <label>Gender</label>
-
             <div class="radio-group">
-                <label>
-                    <input type="radio"
-                           name="Gender"
-                           value="Male"
-                           required />
-                    Male
+                <label class="radio-inline">
+                    <input type="radio" name="Gender" value="Male" required /> Male
                 </label>
-
-                <label>
-                    <input type="radio"
-                           name="Gender"
-                           value="Female" />
-                    Female
+                <label class="radio-inline">
+                    <input type="radio" name="Gender" value="Female" /> Female
                 </label>
             </div>
-
             <small class="error-message gender-error"></small>
         </div>
 
         <div class="form-group">
             <label for="age">Age</label>
-
-            <input type="number"
-                   id="age"
-                   name="Age"
-                   placeholder="Enter age"
-                   min="1"
-                   required />
-
+            <input type="number" id="age" name="Age" placeholder="Enter age" min="1" required />
             <small class="error-message"></small>
         </div>
 
         <div class="form-group">
             <label for="username">Username</label>
-
-            <input type="text"
-                   id="username"
-                   name="Username"
-                   placeholder="Enter username"
-                   required />
-
+            <input type="text" id="username" name="Username" placeholder="Enter username" required />
             <small class="error-message"></small>
         </div>
 
         <div class="form-group">
             <label for="password">Password</label>
-
-            <input type="password"
-                   id="password"
-                   name="Password"
-                   placeholder="Enter password"
-                   required />
-
+            <input type="password" id="password" name="Password" placeholder="Enter password" required />
             <small class="error-message"></small>
         </div>
 
-        <button type="submit">Register</button>
+        <button type="submit" id="registerButton" class="auth-btn">Register</button>
 
-        <p>
-            Already registered?
-            <a asp-controller="Home" asp-action="Login">
-                Login
-            </a>
+        <p class="auth-footer-text">
+            Already registered? <a asp-controller="Home" asp-action="Login">Login</a>
         </p>
     </form>
 </div>

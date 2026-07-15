@@ -35,23 +35,7 @@
             </div>
         </div>
     </nav>
-    <!-- Masthead-->
-    <header class="masthead bg-primary text-white text-center">
-        <div class="container d-flex align-items-center flex-column">
-            <!-- Masthead Avatar Image-->
-            <img class="masthead-avatar mb-5" src="assets/img/avataaars.svg" alt="..." />
-            <!-- Masthead Heading-->
-            <h1 class="masthead-heading text-uppercase mb-0">Start Bootstrap</h1>
-            <!-- Icon Divider-->
-            <div class="divider-custom divider-light">
-                <div class="divider-custom-line"></div>
-                <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
-                <div class="divider-custom-line"></div>
-            </div>
-            <!-- Masthead Subheading-->
-            <p class="masthead-subheading font-weight-light mb-0">Graphic Artist - Web Designer - Illustrator</p>
-        </div>
-    </header>
+   
     @RenderBody()
     <!-- Footer-->
     <footer class="footer text-center">
@@ -86,5 +70,52 @@
             </div>
         </div>
     </footer>
+
+    <!-- jQuery (available site-wide) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+
+    <!-- Optional: Bootstrap bundle if you need it on every page -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+    <!-- Site script (keep if you still use the existing auth.js validation) -->
+    <script src="~/js/auth.js"></script>
+
+    <!-- Inline jQuery handlers (placed in layout so alerts run site-wide on auth pages) -->
+    <script>
+        (function ($) {
+            $(function () {
+                // Show alert with current input values when login button is clicked.
+                $(document).on('click', '#loginButton', function () {
+                    var $form = $(this).closest('form');
+                    var username = $form.find('#loginUsername').val() || '';
+                    var password = $form.find('#loginPassword').val() || '';
+                    alert('Login data:\nUsername: ' + username + '\nPassword: ' + password);
+                    // let other handlers (validation) run
+                });
+
+                // Show alert with current input values when register button is clicked.
+                $(document).on('click', '#registerButton', function () {
+                    var $form = $(this).closest('form');
+                    var name = $form.find('#name').val() || '';
+                    var address = $form.find('#address').val() || '';
+                    var gender = $form.find('input[name="Gender"]:checked').val() || '';
+                    var age = $form.find('#age').val() || '';
+                    var username = $form.find('#username').val() || '';
+                    var password = $form.find('#password').val() || '';
+
+                    alert(
+                        'Register data:\n' +
+                        'Name: ' + name + '\n' +
+                        'Address: ' + address + '\n' +
+                        'Gender: ' + gender + '\n' +
+                        'Age: ' + age + '\n' +
+                        'Username: ' + username + '\n' +
+                        'Password: ' + password
+                    );
+                    // let other handlers (validation) run
+                });
+            });
+        })(jQuery);
+    </script>
 </body>
 </html>

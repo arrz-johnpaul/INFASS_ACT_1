@@ -1,3 +1,5 @@
+/* auth.css - improved layout and responsive fixes */
+
 * {
     box-sizing: border-box;
 }
@@ -8,84 +10,130 @@ body {
     background: #f2f2f2;
 }
 
+/* Ensure form clears the fixed-top navbar.
+   Increase padding-top so navbar doesn't overlap content. */
 .auth-container {
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    align-items: center;
-    padding: 20px;
+    align-items: flex-start;
+    padding: 110px 20px 40px; /* top padding to clear fixed-top navbar */
 }
 
+/* card */
 .auth-form {
     width: 100%;
-    max-width: 400px;
-    padding: 25px;
-    background: white;
+    max-width: 420px;
+    padding: 28px;
+    background: #ffffff;
     border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    margin: 0 auto;
+    border: 1px solid rgba(0,0,0,0.04);
 }
 
-    .auth-form h2 {
-        margin-top: 0;
-        text-align: center;
-    }
+/* title */
+.auth-title {
+    margin: 0 0 18px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #111827;
+}
 
+/* groups */
 .form-group {
-    margin-bottom: 15px;
+    margin-bottom: 14px;
 }
 
-    .form-group label {
-        display: block;
-        margin-bottom: 5px;
-    }
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: #374151;
+}
 
-    .form-group input[type="text"],
-    .form-group input[type="number"],
-    .form-group input[type="password"] {
-        width: 100%;
-        padding: 10px;
-        border: 1px solid #cccccc;
-        border-radius: 5px;
-    }
+/* inputs */
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 14px;
+    color: #111827;
+}
 
-    .form-group input.invalid {
-        border-color: red;
-    }
+.form-group input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.08);
+}
 
+.form-group input.invalid {
+    border-color: #ef4444;
+}
+
+/* radio layout */
 .radio-group {
     display: flex;
-    gap: 20px;
+    gap: 18px;
+    align-items: center;
 }
 
-    .radio-group label {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-    }
+.radio-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #374151;
+}
 
+/* error messages */
 .error-message {
     display: block;
     min-height: 16px;
-    margin-top: 4px;
-    color: red;
+    margin-top: 6px;
+    color: #ef4444;
     font-size: 12px;
 }
 
-button {
+/* button */
+.auth-btn {
     width: 100%;
-    padding: 10px;
+    padding: 11px 14px;
     border: none;
-    border-radius: 5px;
+    border-radius: 6px;
     background: #2563eb;
     color: white;
     cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    box-shadow: 0 6px 12px rgba(37,99,235,0.12);
 }
 
-    button:hover {
-        background: #1d4ed8;
+.auth-btn:hover {
+    background: #1e40af;
+}
+
+/* footer text */
+.auth-footer-text {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* responsive adjustments */
+@media (max-width: 480px) {
+    .auth-form {
+        max-width: 360px;
+        padding: 20px;
     }
 
-.auth-form p {
-    margin-bottom: 0;
-    text-align: center;
+    .auth-container {
+        padding-top: 90px;
+    }
 }

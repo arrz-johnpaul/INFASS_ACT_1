@@ -24,15 +24,11 @@ document.querySelectorAll("[data-form]").forEach(function (form) {
             }
         });
 
-        const genderInputs =
-            form.querySelectorAll('input[name="Gender"]');
+        const genderInputs = form.querySelectorAll('input[name="Gender"]');
 
         if (genderInputs.length > 0) {
-            const selectedGender =
-                form.querySelector('input[name="Gender"]:checked');
-
-            const genderError =
-                form.querySelector(".gender-error");
+            const selectedGender = form.querySelector('input[name="Gender"]:checked');
+            const genderError = form.querySelector(".gender-error");
 
             if (!selectedGender) {
                 genderError.textContent = "Please select a gender.";
@@ -43,6 +39,34 @@ document.querySelectorAll("[data-form]").forEach(function (form) {
         }
 
         if (isValid) {
+            // Show alert with the current form values.
+            // Detect if this is the login form by checking for login-specific ids.
+            const isLogin = !!form.querySelector("#loginUsername");
+            if (isLogin) {
+                const username = form.querySelector("#loginUsername").value || '';
+                const password = form.querySelector("#loginPassword").value || '';
+                alert('Login data:\nUsername: ' + username + '\nPassword: ' + password);
+            } else {
+                // Register form values
+                const name = form.querySelector("#name") ? form.querySelector("#name").value : '';
+                const address = form.querySelector("#address") ? form.querySelector("#address").value : '';
+                const gender = form.querySelector('input[name="Gender"]:checked') ? form.querySelector('input[name="Gender"]:checked').value : '';
+                const age = form.querySelector("#age") ? form.querySelector("#age").value : '';
+                const username = form.querySelector("#username") ? form.querySelector("#username").value : '';
+                const password = form.querySelector("#password") ? form.querySelector("#password").value : '';
+
+                alert(
+                    'Register data:\n' +
+                    'Name: ' + name + '\n' +
+                    'Address: ' + address + '\n' +
+                    'Gender: ' + gender + '\n' +
+                    'Age: ' + age + '\n' +
+                    'Username: ' + username + '\n' +
+                    'Password: ' + password
+                );
+            }
+
+            // after alert, submit the form (allow server-side flow)
             form.submit();
         }
     });

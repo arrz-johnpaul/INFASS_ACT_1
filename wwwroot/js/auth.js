@@ -38,25 +38,54 @@ document.querySelectorAll("[data-form]").forEach(function (form) {
             }
         }
 
-        if (isValid) {
-            // Show alert with the current form values.
-            // Detect if this is the login form by checking for login-specific ids.
-            const isLogin = !!form.querySelector("#loginUsername");
-            if (isLogin) {
-                const username = form.querySelector("#loginUsername").value || '';
-                const password = form.querySelector("#loginPassword").value || '';
-            } else {
-                // Register form values
-                const name = form.querySelector("#name") ? form.querySelector("#name").value : '';
-                const address = form.querySelector("#address") ? form.querySelector("#address").value : '';
-                const gender = form.querySelector('input[name="Gender"]:checked') ? form.querySelector('input[name="Gender"]:checked').value : '';
-                const age = form.querySelector("#age") ? form.querySelector("#age").value : '';
-                const username = form.querySelector("#username") ? form.querySelector("#username").value : '';
-                const password = form.querySelector("#password") ? form.querySelector("#password").value : '';
-            }
-
-            // after alert, submit the form (allow server-side flow)
-            form.submit();
+        if (!isValid) {
+            return;
         }
+
+        // Build FormData from the form so antiforgery token (if present) is included.
+        const formData = new FormData(form);
+
+        // Determine target: prefer form.action, fallback to current path.
+        const action = form.getAttribute("action") || window.location.pathname;
+        const method = (form.getAttribute("method") || "POST").toUpperCase();
+
+        // Send asynchronously; this prevents navigation/reload.
+        fetch(action, {
+            method: method,
+            body: formData,
+            headers: {
+                // Mark as AJAX. Antiforgery token is sent in FormData if present.
+                "X-Requested-With": "XMLHttpRequest"
+            }
+        })
+            .then(function (response) {
+                // Try to parse JSON; if server returns redirect or HTML, ignore parsing error.
+                return response.json().catch(() => ({ status: response.status }));
+            })
+            .then(function (data) {
+                // Show a small in-page message. Replace or adapt to your UI.
+                let msg = "Request sent.";
+                if (data && data.message) msg = data.message;
+                showFormMessage(form, msg, "success");
+                // NOTE: we do not clear inputs — they remain as requested.
+            })
+            .catch(function (error) {
+                showFormMessage(form, "An error occurred. Try again.", "error");
+                console.error("Form submit error:", error);
+            });
+
+        // Do NOT call form.submit() — keep the user on the same page.
     });
 });
+
+function showFormMessage(form, text, type) {
+    let container = form.querySelector(".form-message");
+    if (!container) {
+        container = document.createElement("div");
+        container.className = "form-message";
+        container.style.marginTop = "12px";
+        form.appendChild(container);
+    }
+    container.textContent = text;
+    container.style.color = type === "success" ? "green" : "crimson";
+}

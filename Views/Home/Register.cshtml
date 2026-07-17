@@ -6,7 +6,9 @@
 <link rel="stylesheet" href="~/css/styles.css" />
 
 <div class="auth-container">
-    <form class="auth-form" data-form>
+    <!-- method="post" and explicit action pointing to the POST handler -->
+    <form asp-controller="Home" asp-action="RegisterPost" method="post" class="auth-form" data-form>
+        @Html.AntiForgeryToken()
         <h2 class="auth-title">Register</h2>
 
         <div class="form-group">

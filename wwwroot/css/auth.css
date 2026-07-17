@@ -1,4 +1,4 @@
-/* auth.css - improved layout and responsive fixes */
+/* auth.css - improved layout and responsive fixes (pink theme) */
 
 * {
     box-sizing: border-box;
@@ -7,7 +7,7 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f2f2f2;
+    background: #fff0f6; /* very light pink background */
 }
 
 /* Ensure form clears the fixed-top navbar.
@@ -29,7 +29,7 @@ body {
     border-radius: 8px;
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     margin: 0 auto;
-    border: 1px solid rgba(0,0,0,0.04);
+    border: 1px solid rgba(236,72,153,0.08); /* subtle pink border */
 }
 
 /* title */
@@ -38,7 +38,7 @@ body {
     text-align: center;
     font-size: 24px;
     font-weight: 700;
-    color: #111827;
+    color: #be185d; /* pink title */
 }
 
 /* groups */
@@ -46,35 +46,35 @@ body {
     margin-bottom: 14px;
 }
 
-.form-group label {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 13px;
-    color: #374151;
-}
+    .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 13px;
+        color: #374151;
+    }
 
-/* inputs */
-.form-group input[type="text"],
-.form-group input[type="number"],
-.form-group input[type="password"] {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #e5e7eb;
-    border-radius: 6px;
-    background: #fff;
-    font-size: 14px;
-    color: #111827;
-}
+    /* inputs */
+    .form-group input[type="text"],
+    .form-group input[type="number"],
+    .form-group input[type="password"] {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        background: #fff;
+        font-size: 14px;
+        color: #111827;
+    }
 
-.form-group input:focus {
-    outline: none;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59,130,246,0.08);
-}
+    .form-group input:focus {
+        outline: none;
+        border-color: #ec4899; /* pink focus */
+        box-shadow: 0 0 0 3px rgba(236,72,153,0.08);
+    }
 
-.form-group input.invalid {
-    border-color: #ef4444;
-}
+    .form-group input.invalid {
+        border-color: #ef4444;
+    }
 
 /* radio layout */
 .radio-group {
@@ -106,17 +106,17 @@ body {
     padding: 11px 14px;
     border: none;
     border-radius: 6px;
-    background: #2563eb;
+    background: #ec4899; /* primary pink */
     color: white;
     cursor: pointer;
     font-weight: 600;
     font-size: 15px;
-    box-shadow: 0 6px 12px rgba(37,99,235,0.12);
+    box-shadow: 0 6px 12px rgba(236,72,153,0.12);
 }
 
-.auth-btn:hover {
-    background: #1e40af;
-}
+    .auth-btn:hover {
+        background: #db2777; /* darker pink on hover */
+    }
 
 /* footer text */
 .auth-footer-text {
@@ -125,6 +125,16 @@ body {
     font-size: 13px;
     color: #6b7280;
 }
+
+    .auth-footer-text a {
+        color: #ec4899;
+        text-decoration: none;
+    }
+
+        .auth-footer-text a:hover {
+            color: #db2777;
+            text-decoration: underline;
+        }
 
 /* responsive adjustments */
 @media (max-width: 480px) {
